@@ -35,19 +35,19 @@ variable "ssh_become" {
 
 variable "n8n_version" {
   type        = string
-  default     = "2.50.9"
-  description = "Tag of the n8n image, such as \"2.50.9\". Change image_digest with it."
+  default     = "2.50.20"
+  description = "Tag of the n8n image, such as \"2.50.20\". Change image_digest with it."
 
   validation {
     condition     = can(regex("^[A-Za-z0-9_][A-Za-z0-9_.-]*$", var.n8n_version))
-    error_message = "n8n_version must be an image tag, such as \"2.50.9\"."
+    error_message = "n8n_version must be an image tag, such as \"2.50.20\"."
   }
 }
 
 variable "image_digest" {
   type        = string
-  default     = "sha256:04712e5f2308a6c102ac7ae8eaa733eafae2ef4270fc2333593da615ec4cc573"
-  description = "Digest of the image for n8n_version, such as \"sha256:0471...\". Podman pulls by the digest, so a tag that moves upstream can't change what runs."
+  default     = "sha256:3c9a1d50887db9e6b4ba90cc68528c92ec0bf13527be0ad9ef3220434e456899"
+  description = "Digest of the image for n8n_version, such as \"sha256:3c9a...\". Podman pulls by the digest, so a tag that moves upstream can't change what runs."
 
   validation {
     condition     = can(regex("^sha256:[a-f0-9]{64}$", var.image_digest))
